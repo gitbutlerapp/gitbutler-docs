@@ -39,6 +39,26 @@ GitButler no longer provides separate authentication modes for selecting an SSH 
 
 SSH keys managed by tools such as 1Password or backed by a FIDO security key work when they are available to your system Git through the SSH agent.
 
+## GitHub Actions runs twice after a push
+
+If a workflow runs only on `pull_request` and starts twice for the same commit after you push a branch with an open PR, GitHub may have delivered two `pull_request: synchronize` webhooks for one ref update. This can happen when a push is immediately followed by a PR API update, including workflows used by GitButler and other stacked-PR tools; it is not caused by having both `push` and `pull_request` triggers.
+
+To collapse duplicate runs for the same PR, add a concurrency group to the workflow:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+```
+
+For deployment workflows where cancelling a newer run would be unsafe, key the group by head SHA instead. This collapses duplicate deliveries for the same commit without cancelling runs for newer commits:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+```
+
 ## Get more help
 
 If system Git can fetch and push but GitButler still fails, share the error and your [GitButler logs](/development/debugging#logs) in our [Discord](https://discord.gg/MmFkmaJ42D).
