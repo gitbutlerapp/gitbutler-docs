@@ -41,7 +41,7 @@ View/set metrics:
 but config metrics
 ```
 
-**Usage:** `but config <COMMAND>`
+**Usage:** `but config <COMMAND> [OPTIONS]`
 
 ## Subcommands
 
@@ -241,4 +241,11 @@ Configure Ollama locally:
 
 * `--local` — Configure local repository git config instead of global user config
 * `--global` — Configure global user git config
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
