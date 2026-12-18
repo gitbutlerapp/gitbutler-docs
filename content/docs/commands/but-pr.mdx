@@ -31,6 +31,10 @@ If the branch is part of a stack, or of a linked worktree, GitButler pushes that
 * `--no-hooks` — Bypass pre-push hooks
 * `-t`, `--default` — Use the default content for the review title and description, skipping any prompts. If the branch contains only a single commit, the commit message will be used (default: `false`)
 * `-d`, `--draft` — Create the review as a draft (default: `false`)
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
 ### `but pr auto-merge`
 
