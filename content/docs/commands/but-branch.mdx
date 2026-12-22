@@ -11,7 +11,7 @@ To apply or unapply branches, use `but apply` and `but unapply`.
 
 To rename an applied branch, use `but reword <branch> -m <new-name>`.
 
-**Usage:** `but branch <COMMAND>`
+**Usage:** `but branch <COMMAND> [OPTIONS]`
 
 ## Subcommands
 
@@ -139,4 +139,11 @@ tracked remote in different ways.
 * `--dry-run` — Preview the resulting branch state without persisting changes
 * `-v`, `--verbose` — Show additional dry-run details like the current divergence
 * `-i`, `--interactive` — Open the generated integration script in an editor
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
