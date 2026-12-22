@@ -26,9 +26,16 @@ the entire stack containing that branch will be unapplied.
 
 For more details about CLI IDs, see `but help cli-ids`.
 
-**Usage:** `but unapply <TARGET>`
+**Usage:** `but unapply <TARGET> [OPTIONS]`
 
 ## Arguments
 
 * `<TARGET>` — The branch or stack to unapply (required)
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 

@@ -13,11 +13,18 @@ The entire operation is recorded as a single oplog entry, so it can be undone wi
 
 For more details about CLI IDs, see `but help cli-ids`.
 
-**Usage:** `but discard [CHANGES]`
+**Usage:** `but discard [CHANGES] [OPTIONS]`
 
 ## Arguments
 
 * `<CHANGES>` — One or more branches, commits, or changes to discard.
 
 If omitted, all uncommitted changes of the checkout but runs in are discarded.
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
