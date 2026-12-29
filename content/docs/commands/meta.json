@@ -46,6 +46,10 @@
     "but-alias",
     "but-config",
     "but-agent",
-    "but-skill"
+    "but-skill",
+    "---Miscellaneous---",
+    "but-clone",
+    "but-log",
+    "but-revert"
   ]
 }

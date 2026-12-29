@@ -9,9 +9,16 @@ can work on it, you can run `but apply <branch-name>`.
 This will apply the changes in that branch into your working directory
 as a parallel applied branch.
 
-**Usage:** `but apply <BRANCH>`
+**Usage:** `but apply <BRANCH> [OPTIONS]`
 
 ## Arguments
 
 * `<BRANCH>` — The branch to apply (required)
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 

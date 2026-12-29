@@ -5,7 +5,7 @@ description: "Manage worktrees."
 
 Without a subcommand, lists the worktrees.
 
-**Usage:** `but worktree <COMMAND>`
+**Usage:** `but worktree <COMMAND> [OPTIONS]`
 
 ## Subcommands
 
@@ -100,4 +100,11 @@ checked out.
 **Options:**
 
 * `-f`, `--force` — Remove the worktree even if it has uncommitted changes
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 

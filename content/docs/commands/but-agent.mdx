@@ -52,6 +52,10 @@ but agent setup --print
 **Options:**
 
 * `--print` — Print the default generated steering text without prompting or modifying files
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
 ### `but agent uninstall`
 
@@ -75,5 +79,12 @@ Remove GitButler from your coding agents:
 but agent uninstall
 ```
 
-**Usage:** `but agent uninstall`
+**Usage:** `but agent uninstall [OPTIONS]`
+
+**Options:**
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 

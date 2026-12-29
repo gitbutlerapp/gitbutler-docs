@@ -21,7 +21,7 @@ You can also use `but reword <branch-id>` to rename the branch, or
 
 ## Options
 
-* `-m`, `--message` `<MESSAGE>` — The new commit message or branch name. Without it or -F, a terminal opens the editor and a non-interactive run fails
+* `-m`, `--message` `<MESSAGE>` — The new commit message or branch name. A message can be supplied any amount of times, each value being appended to the preceding ones with a blank line in between. Without it or -F, a terminal opens the editor and a non-interactive run fails
 * `-F`, `--file` `<FILE>` — Read the new commit message or branch name from FILE, or from stdin when FILE is -
 * `-f`, `--fix-formatting` — Format the existing commit message to 72-char line wrapping without opening an editor
 * `--diff` — Always show diff inside the editor.
@@ -31,4 +31,8 @@ By default the diff will be shown unless it's large. The diff will always be sho
 * `--allow-merged` — Allow targeting branches and commits that are already merged upstream.
 
 By default, mutations refuse to touch history that has landed in the target branch, since the results tend to conflict on the next but pull.
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
