@@ -1,0 +1,37 @@
+---
+title: "`but log`"
+description: "Show the history of a branch, a range of commits, or a path."
+---
+
+The newest commits come first, though the date shown is when each was first written. Without any
+arguments, the history starts from what is checked out: every applied branch, or a linked
+worktree's branch when run from inside one. It goes on past the workspace into the commits that
+landed before it. For only the commits that have not landed, use `but status`.
+
+Commits in the workspace are shown with their CLI ID, all others with their SHA. `but show`,
+`but pick` and `but revert` take either.
+
+**Usage:** `but log [TARGETS] [PATHS] [OPTIONS]`
+
+## Arguments
+
+* `<TARGETS>` — Where the history starts: a branch, applied or not, a remote branch like origin/main, or a commit by CLI ID or Git revision. &lt;a&gt;..&lt;b&gt; is only what &lt;b&gt; adds to &lt;a&gt;.
+
+Several targets show the history of all of them, without the commits in the &lt;a&gt; of any range. A file or directory that exists shows the commits that changed it, as if it was given after --.
+* `<PATHS>` — Show only the commits that changed one of these files, directories or patterns like *.rs, relative to the current directory. Renames are not followed
+
+## Options
+
+* `-n`, `--limit` `<COUNT>` — Show at most this many commits. -&lt;COUNT&gt; does the same, as in but log -5.
+
+Without it, a range shows all of its commits, and anything else the newest 20.
+* `--oneline` — Show each commit on one line: its ID, the branches that point at it, and its title
+* `-v`, `--verbose` — Show whole commit messages, and the changed files with their line counts.
+
+Merge commits are shown without files. but diff &lt;commit&gt; shows what one brought in.
+* `-p`, `--patch` — Show whole commit messages, and the changes as a patch, except for merge commits
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
+

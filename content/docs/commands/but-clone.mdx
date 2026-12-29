@@ -1,0 +1,29 @@
+---
+title: "`but clone`"
+description: "Clone a Git repository and set it up as a GitButler project."
+---
+
+The remote's default branch becomes the target branch, which your branches start from and merge
+into. To work on another branch of the remote, run `but apply <branch>` in the clone.
+
+A private repository needs a Git credential helper or an SSH key, as cloning doesn't ask for a
+username or password.
+
+For other options, such as `--depth`, use `git clone`. GitButler works in those clones too.
+To make another branch the target, run `git clone -b <branch>`, then
+`but config target origin/<branch>` in the clone.
+
+**Usage:** `but clone <REPOSITORY> [DIRECTORY] [OPTIONS]`
+
+## Arguments
+
+* `<REPOSITORY>` — The URL or local path of the repository to clone (required)
+* `<DIRECTORY>` — The directory to clone into, which must be empty or not exist yet. Named after the repository if omitted
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
+

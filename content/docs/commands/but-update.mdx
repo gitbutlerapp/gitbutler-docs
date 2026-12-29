@@ -13,7 +13,14 @@ Check for new versions, install updates, or suppress update notifications.
 
 Check if a new version of the GitButler CLI is available
 
-**Usage:** `but update check`
+**Usage:** `but update check [OPTIONS]`
+
+**Options:**
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
 ### `but update suppress`
 
@@ -21,11 +28,18 @@ Suppress update notifications temporarily
 
 Hide update notifications for the specified number of days (1-30). Useful when you want to stay on a specific version temporarily.
 
-**Usage:** `but update suppress [DAYS]`
+**Usage:** `but update suppress [DAYS] [OPTIONS]`
 
 **Arguments:**
 
 * `<DAYS>` — Number of days to suppress (1-30, default: 1)
+
+**Options:**
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
 ### `but update install`
 

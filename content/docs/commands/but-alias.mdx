@@ -27,7 +27,7 @@ Remove an alias:
 but alias remove st
 ```
 
-**Usage:** `but alias <COMMAND>`
+**Usage:** `but alias <COMMAND> [OPTIONS]`
 
 ## Subcommands
 
@@ -82,4 +82,11 @@ Examples
 **Options:**
 
 * `-g`, `--global` — Remove from global config (in ~/.gitconfig) instead of local
+
+## Options
+
+* `--json` — Output detailed information as JSON for tool consumption
+* `--json-schema` — Print the JSON schema of the --json output and exit without running the command.
+
+Takes no other arguments.
 
